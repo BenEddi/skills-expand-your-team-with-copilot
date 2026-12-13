@@ -27,7 +27,18 @@ def init_database():
 
     activities_collection.update_one(
         {"_id": "Manga Maniacs"},
-        {"$setOnInsert": initial_activities["Manga Maniacs"]},
+        {
+            "$set": {
+                "schedule": initial_activities["Manga Maniacs"]["schedule"],
+                "schedule_details.days": initial_activities["Manga Maniacs"]["schedule_details"]["days"],
+                "schedule_details.start_time": initial_activities["Manga Maniacs"]["schedule_details"]["start_time"],
+                "max_participants": initial_activities["Manga Maniacs"]["max_participants"]
+            },
+            "$setOnInsert": {
+                "description": initial_activities["Manga Maniacs"]["description"],
+                "participants": initial_activities["Manga Maniacs"]["participants"]
+            }
+        },
         upsert=True
     )
             
@@ -40,12 +51,12 @@ def init_database():
 initial_activities = {
     "Manga Maniacs": {
         "description": "Step into bold adventures, meet unforgettable characters, and explore the imaginative worlds of Japanese manga (graphic novels).",
-        "schedule": "Tuesdays, 7:00 PM",
+        "schedule": "Tuesdays, 5:00 PM",
         "schedule_details": {
             "days": ["Tuesday"],
-            "start_time": "19:00"
+            "start_time": "17:00"
         },
-        "max_participants": 15,
+        "max_participants": 25,
         "participants": []
     },
     "Chess Club": {
